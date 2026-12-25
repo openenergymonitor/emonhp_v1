@@ -1,0 +1,11 @@
+# KiCad user/session files
+*.kicad_prl
+*-backups/
+*.lck
+~*.lck
+_autosave-*
+fp-info-cache
+*.bak
+*-bak
+# OS
+.DS_Store
