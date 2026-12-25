@@ -2,14 +2,26 @@
 
 A Raspberry Pi add-on board for the [OpenEnergyMonitor](https://openenergymonitor.org) emonHP
 heat pump monitoring system. It adds an RFM69CW radio, two DS18B20 temperature sensor inputs,
-a digital input, an OLED display header, a push button, a CH32V003 microcontroller on the I²C bus,
-and a USB-C power input for the Pi.
+a digital input, an OLED display header, a push button, a CH32V003 microcontroller that shows a
+boot splash screen, and a USB-C power input for the Pi.
 
-| Top | Bottom |
-|---|---|
-| ![Top view](docs/images/emonhp_v1_top.png) | ![Bottom view](docs/images/emonhp_v1_bottom.png) |
+| Assembled on a Raspberry Pi 4 | Top | Bottom |
+|---|---|---|
+| ![Assembled board](docs/images/emonhp_v1_photo.jpg) | ![Top view](docs/images/emonhp_v1_top.png) | ![Bottom view](docs/images/emonhp_v1_bottom.png) |
 
 The schematic is in [docs/emonhp_v1_schematic.pdf](docs/emonhp_v1_schematic.pdf).
+
+## Used in the emonHP
+
+Since February 2025, the emonHP datalogger has been a Raspberry Pi 4 fitted with this board, in
+the emonHP-branded aluminium enclosure. Kits supplied before then used an emonPi2, which has the
+same Raspberry Pi pinout and runs the same software.
+
+- [emonHP documentation](https://docs.openenergymonitor.org/emonhp/index.html): installation,
+  setup and troubleshooting
+- [emonHP hardware](https://docs.openenergymonitor.org/emonhp/hardware.html): the board in the kit
+- [emonHP technical guide](https://docs.openenergymonitor.org/emonhp/technical.html): emonHub
+  configuration (`emonhp.default.emonhub.conf`) and the Raspberry Pi boot settings for this board
 
 ## Features
 
@@ -19,8 +31,10 @@ The schematic is in [docs/emonhp_v1_schematic.pdf](docs/emonhp_v1_schematic.pdf)
 - **Digital input** (CN3, silk "GND DIGITAL 3.3V"), for example for a DHW (hot water) signal.
 - **OLED header** (J7): SDA, SCL, 3.3 V, GND, for a 4-pin I²C OLED module.
 - **Push button** (S1) with a 10 kΩ pull-up.
-- **CH32V003J4M6** 8-pin RISC-V microcontroller on the I²C bus. J1 is its programming
-  header (3.3 V, GND, SWIO).
+- **CH32V003J4M6** 8-pin RISC-V microcontroller on the I²C bus. It drives the OLED to show a
+  splash screen while the Raspberry Pi boots, before the Pi's own software takes over the
+  display. J1 is its programming header (3.3 V, GND, SWIO). Its firmware is not yet in this
+  repository.
 - **USB-C power input** (USB PWR) that feeds the Pi's 5 V rail through the header.
 - The board's 3.3 V comes from the Raspberry Pi.
 
@@ -88,10 +102,10 @@ headers) are fitted by hand.
 
 ## Design notes
 
-- **USB-C CC pins.** CC1/CC2 are not connected, so there are no 5.1 kΩ pull-downs. USB-A-to-C
-  cables and fixed 5 V USB-C supplies work. Fully compliant or USB-PD supplies used with a
-  C-to-C cable may not switch on 5 V. Adding a 5.1 kΩ resistor from each CC pin to GND would
-  make the board a standard USB-C sink. See [docs/design-notes.md](docs/design-notes.md).
+- **USB-C CC pins.** CC1/CC2 are not connected (no 5.1 kΩ pull-downs). This may present an
+  issue with some USB-C supplies that only switch on 5 V when they detect a device, although
+  it has not been a problem with boards in the field so far. See
+  [docs/design-notes.md](docs/design-notes.md).
 - **History.** Boards up to v1.1 were made from an Eagle 9.6 design. In December 2026 it was
   converted to KiCad, and the KiCad Gerbers were checked against the production Gerbers from
   May 2025. See [docs/design-notes.md](docs/design-notes.md) for the check and the remaining
