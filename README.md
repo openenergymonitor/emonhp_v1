@@ -5,9 +5,13 @@ heat pump monitoring system. It adds an RFM69CW radio, two DS18B20 temperature s
 a digital input, an OLED display header, a push button, a CH32V003 microcontroller that shows a
 boot splash screen, and a USB-C power input for the Pi.
 
-| Assembled on a Raspberry Pi 4 | Top | Bottom |
-|---|---|---|
-| ![Assembled board](docs/images/emonhp_v1_photo.jpg) | ![Top view](docs/images/emonhp_v1_top.png) | ![Bottom view](docs/images/emonhp_v1_bottom.png) |
+| Assembled on a Raspberry Pi 4 | Top | Bottom | Isometric |
+|---|---|---|---|
+| ![Assembled board](docs/images/emonhp_v1_photo.jpg) | ![Top view](docs/images/emonhp_v1_3d_top.png) | ![Bottom view](docs/images/emonhp_v1_3d_bottom.png) | ![Isometric view](docs/images/emonhp_v1_3d_iso.png) |
+
+The top, bottom and isometric views are populated 3D renders with the copper
+tracks showing through the solder mask (the OLED display is not modelled);
+regenerate them with `scripts/3d/render.sh`.
 
 The schematic is in [docs/emonhp_v1_schematic.pdf](docs/emonhp_v1_schematic.pdf).
 
@@ -69,6 +73,7 @@ fabrication/       outputs for ordering boards
   emonhp_v1_cpl.csv       SMD placement file (JLCPCB format)
 docs/              schematic PDF, board renders, design notes
 scripts/export.sh  regenerates fabrication/ and docs/ from the KiCad design
+scripts/3d/        populated 3D render pipeline; render.sh regenerates docs/images/*_3d_*.png
 ```
 
 ## Opening and modifying the design

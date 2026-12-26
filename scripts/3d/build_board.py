@@ -7,10 +7,14 @@ modifies it. Usage:
 
 Output defaults to $TMPDIR/emonhp_v1_3d.kicad_pcb. Model paths written into
 the copy are absolute, so re-run this after moving the repo.
+
+Set EMONHP_MASK_ALPHA to a hex byte (e.g. C0) to also make the solder mask
+translucent in the copy, so the copper tracks show through it (used for the
+track-detail render pass; FF, the default, leaves the mask opaque).
 """
-import os, sys, tempfile
+import os, re, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from sexpr import parse, find_all, atom, serialize
+from sexpr import parse, find_all, get, atom, serialize
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
@@ -63,5 +67,26 @@ for fp in find_all(root, 'footprint'):
     else:
         fp.append(m)
     count += 1
+
+MASK_ALPHA = os.environ.get('EMONHP_MASK_ALPHA', 'FF').upper()
+if MASK_ALPHA != 'FF':
+    if not re.fullmatch(r'[0-9A-F]{2}', MASK_ALPHA):
+        sys.exit('EMONHP_MASK_ALPHA must be a hex byte, e.g. C0')
+    n = 0
+    for stackup in find_all(root, 'stackup'):
+        for layer in stackup:
+            if not isinstance(layer, list) or head(layer) != 'layer':
+                continue
+            if atom(layer, 1) not in ('F.Mask', 'B.Mask'):
+                continue
+            color = get(layer, 'color')
+            tok = color[1] if color else None
+            if isinstance(tok, tuple) and tok[0] == 'STR':
+                inner = tok[1][1:-1]
+                if re.fullmatch(r'#[0-9A-Fa-f]{8}', inner):
+                    color[1] = ('STR', '"' + inner[:7] + MASK_ALPHA + '"')
+                    n += 1
+    print(f'mask alpha {MASK_ALPHA} applied to {n} mask layers')
+
 open(OUT, 'w').write('\n'.join(serialize(root, 0)) + '\n')
 print('injected', count, 'models ->', OUT)
