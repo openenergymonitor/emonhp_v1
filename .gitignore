@@ -9,3 +9,5 @@ fp-info-cache
 *-bak
 # OS
 .DS_Store
+# Python
+__pycache__/
