@@ -76,8 +76,8 @@ fabrication/       outputs for ordering boards
 docs/              schematic PDF, board renders, design notes
 scripts/export.sh  regenerates fabrication/ and docs/ from the KiCad design
 scripts/3d/        populated 3D render pipeline; render.sh regenerates docs/images/*_3d_*.png
-fascias/           enclosure fascia DXFs and previews (generated), printer's proof
-scripts/fascias/   fascia design in code: generate.py writes fascias/*.dxf, validate.py checks them
+fascias/           enclosure fascia panel files (*.yaml), DXFs and previews made from them, printer's proof
+scripts/fascias/   generate.py makes and checks fascias/*.dxf from the panel files, fascias/*.yaml
 ```
 
 ## Opening and modifying the design

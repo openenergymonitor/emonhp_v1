@@ -1,0 +1,33 @@
+# Top panel, in the lid: a clear window over the OLED and a hole for the button.
+# mm, seen from above; (0, 0) is the panel's bottom-left corner, and y grows
+# towards the connector end. The format is described in fascias/README.md.
+
+size: [74, 85]                  # as on the printer's approved proof
+corner_radius: 0
+background: cyan                # the panel's base print colour, as on the proof (default black)
+
+cut:
+  - circle: {centre: [40.5, 68.5], d: 3.6, name: button}
+
+window:
+  - rect: {x: 27.1, y: 39.12, w: 26.8, h: 16.8, name: OLED}
+
+print:
+  # White lightning-bolt band across the panel, through the window. Its ends run
+  # 0.4 past the panel's sides (x -0.4 and 74.4), so the print bleeds off the edge.
+  - path:
+      name: lightning band
+      points: [
+        # upper edge, left to right
+        [-0.4, 44.94], [15.4, 54.42], [20.9, 47.92], [26.9, 51.42],
+        [35.9, 55.92], [52.4, 64.92], [61.9, 58.92], [74.4, 67.07],
+        # lower edge, right to left
+        [74.4, 49.92], [59.4, 42.42], [53.9, 45.42], [27.1, 42.62],
+        [18.1, 39.72], [14.3, 45.02], [-0.4, 41.21]]
+
+  # two rings round the button
+  - circle: {centre: [40.5, 68.5], d: 6,  stroke: 1.27}
+  - circle: {centre: [40.5, 68.5], d: 10, stroke: 1.27}
+
+  - text: {text: emonHP,                at: [19.1, 15.32], style: top_brand}
+  - text: {text: OpenEnergyMonitor.org, at: [28.14, 9.34], style: top_url}

@@ -1,0 +1,12 @@
+# Text styles for the panel files, in mm. Text is set in KiCad's stroke font:
+# width and height are a glyph's, and stroke is the thickness of its lines.
+# A print item picks one with style: <name>; it is label if none is given.
+# The sizes were fitted to the printer's approved proof.
+
+label:     {width: 1.93, height: 2.02, stroke: 0.1778}   # connector labels
+freq:      {width: 2.21, height: 2.32, stroke: 0.2032}   # 433 Mhz
+brand:     {width: 3.82, height: 4.53, stroke: 0.4572}   # emon HP, end plate
+url:       {width: 2.46, height: 2.88, stroke: 0.2286}   # Open EnergyMonitor.org, end plate
+oshw:      {width: 1.19, height: 1.25, stroke: 0.1016}   # OPEN HARDWARE, under the logo
+top_brand: {width: 3.77, height: 4.32, stroke: 0.762}    # emonHP, top panel
+top_url:   {width: 2.38, height: 2.52, stroke: 0.4572}   # OpenEnergyMonitor.org, top panel
