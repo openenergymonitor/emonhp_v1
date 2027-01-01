@@ -26,6 +26,8 @@ same Raspberry Pi pinout and runs the same software.
 - [emonHP hardware](https://docs.openenergymonitor.org/emonhp/hardware.html): the board in the kit
 - [emonHP technical guide](https://docs.openenergymonitor.org/emonhp/technical.html): emonHub
   configuration (`emonhp.default.emonhub.conf`) and the Raspberry Pi boot settings for this board
+- [fascias/](fascias/README.md): printed acrylic end plates and top panel for the enclosure (a
+  Lincoln Binns U-Case 1), with the design in code and checks against the printer's proof
 
 ## Features
 
@@ -74,6 +76,8 @@ fabrication/       outputs for ordering boards
 docs/              schematic PDF, board renders, design notes
 scripts/export.sh  regenerates fabrication/ and docs/ from the KiCad design
 scripts/3d/        populated 3D render pipeline; render.sh regenerates docs/images/*_3d_*.png
+fascias/           enclosure fascia DXFs and previews (generated), printer's proof
+scripts/fascias/   fascia design in code: generate.py writes fascias/*.dxf, validate.py checks them
 ```
 
 ## Opening and modifying the design

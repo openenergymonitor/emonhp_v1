@@ -11,3 +11,7 @@ fp-info-cache
 .DS_Store
 # Python
 __pycache__/
+.venv/
+# Full printer proofs and supplier drawings: not redistributable.
+# fascias/proof/ holds the cleaned panel page of the proof, which is kept.
+fascias/*.pdf
